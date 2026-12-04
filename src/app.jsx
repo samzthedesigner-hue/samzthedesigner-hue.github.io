@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CreateWebWorkerEngine } from '@mlc-ai/web-llm';
+import { CreateWebWorkerMLCEngine } from '@mlc-ai/web-llm';
 import JSZip from 'jszip';
 import { Flame, Download, Sparkles, Terminal, Layers, Smartphone } from 'lucide-react';
 
@@ -25,7 +25,7 @@ export default function App() {
     async function initWebLLM() {
       try {
         addLog('⚡ Attaching WebGPU computing layers...');
-        const webEngine = await CreateWebWorkerEngine(
+        const webEngine = await CreateWebWorkerMLCEngine(
           new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }),
           "Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC",
           {
