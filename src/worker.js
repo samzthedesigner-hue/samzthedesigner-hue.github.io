@@ -1,7 +1,7 @@
-import { Worker } from "@mlc-ai/web-llm";
+import { WebWorkerMLCEngineHandler } from "@mlc-ai/web-llm";
 
-const engine = new Worker();
+const handler = new WebWorkerMLCEngineHandler();
 
-self.onmessage = (msg) => {
-  engine.onmessage(msg);
+self.onmessage = (event) => {
+  handler.onmessage(event);
 };
